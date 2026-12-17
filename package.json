@@ -6,7 +6,6 @@
   "license": "UNLICENSED",
   "author": "Automata Devs",
   "type": "module",
-  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=26"
   },
@@ -14,16 +13,16 @@
     "#*": "./src/*"
   },
   "scripts": {
-    "start": "node --env-file-if-exists=.env src/index.ts",
-    "dev": "node --env-file-if-exists=.env --watch src/index.ts",
-    "commands:deploy": "node --env-file-if-exists=.env src/scripts/deploy-commands.ts",
+    "start": "node src/index.ts",
+    "dev": "node --watch src/index.ts",
+    "commands:deploy": "node src/scripts/deploy-commands.ts",
     "db:generate": "drizzle-kit generate",
     "db:studio": "drizzle-kit studio",
     "lint": "biome check",
     "format": "biome check --write",
     "typecheck": "tsc",
     "test": "node --test \"test/**/*.test.ts\"",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "discord.js": "^14.28.1",

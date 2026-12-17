@@ -2,5 +2,5 @@
 !src
 !drizzle
 !package.json
-!pnpm-lock.yaml
-!pnpm-workspace.yaml
+!package-lock.json
+!.npmrc

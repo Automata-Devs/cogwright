@@ -25,7 +25,7 @@ Moderation and configuration commands are hidden from members without the matchi
 
 ## Getting started
 
-You need Node.js 26+, pnpm 12+ and Docker (or your own PostgreSQL 16+).
+You need Node.js 26+ and Docker (or your own PostgreSQL 16+).
 
 1. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications). Under **Bot**, copy the token and enable the **Server Members** intent.
 2. Configure and start:
@@ -33,9 +33,9 @@ You need Node.js 26+, pnpm 12+ and Docker (or your own PostgreSQL 16+).
    ```sh
    cp .env.example .env        # fill in DISCORD_TOKEN (and DEV_GUILD_ID for testing)
    docker compose up -d db
-   pnpm install
-   pnpm commands:deploy
-   pnpm dev
+   npm install --include=dev
+   npm run commands:deploy
+   npm run dev
    ```
 
 Migrations run automatically on startup. With `DEV_GUILD_ID` set, commands deploy to that server only and update instantly. Without it they deploy globally.
@@ -49,17 +49,24 @@ docker compose run --rm bot node src/scripts/deploy-commands.ts   # after comman
 
 Set `POSTGRES_PASSWORD` in `.env` before the first start.
 
+### Panel hosts (Pterodactyl, Bot-hosting.net and similar)
+
+- Set the startup file to `src/index.ts`.
+- Upload `.env` with the file manager or set the variables in the panel. Never commit it.
+- `DATABASE_URL` must point to a PostgreSQL database, for example a free one from [Neon](https://neon.tech) or [Supabase](https://supabase.com).
+- `npm install` skips dev tooling by default (see `.npmrc`), which keeps installs within small memory limits.
+
 ## Scripts
 
-| Script                 | Description                                           |
-| ---------------------- | ----------------------------------------------------- |
-| `pnpm dev`             | Start with auto-reload                                |
-| `pnpm start`           | Start                                                 |
-| `pnpm commands:deploy` | Register slash commands with Discord                  |
-| `pnpm db:generate`     | Create a migration from changes to `src/db/schema.ts` |
-| `pnpm db:studio`       | Browse the database                                   |
-| `pnpm check`           | Lint, typecheck and test (same as CI)                 |
-| `pnpm format`          | Format and fix lint issues                            |
+| Script                    | Description                                           |
+| ------------------------- | ----------------------------------------------------- |
+| `npm run dev`             | Start with auto-reload                                |
+| `npm start`               | Start                                                 |
+| `npm run commands:deploy` | Register slash commands with Discord                  |
+| `npm run db:generate`     | Create a migration from changes to `src/db/schema.ts` |
+| `npm run db:studio`       | Browse the database                                   |
+| `npm run check`           | Lint, typecheck and test (same as CI)                 |
+| `npm run format`          | Format and fix lint issues                            |
 
 ## Project structure
 
@@ -80,7 +87,7 @@ drizzle/           Generated SQL migrations
 test/              Unit tests (node:test)
 ```
 
-To add a command, create a file in `src/commands/<category>/`, add it to `src/commands/index.ts` and run `pnpm commands:deploy`.
+To add a command, create a file in `src/commands/<category>/`, add it to `src/commands/index.ts` and run `npm run commands:deploy`.
 
 ## Scaling and verification
 

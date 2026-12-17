@@ -18,17 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec biome ci
-      - run: pnpm typecheck
-      - run: pnpm test
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npx biome ci
+      - run: npm run typecheck
+      - run: npm test
       - name: Migrations match schema
-        run: pnpm db:generate && test -z "$(git status --porcelain drizzle)"
+        run: npm run db:generate && test -z "$(git status --porcelain drizzle)"
 
   docker:
     name: Docker build
